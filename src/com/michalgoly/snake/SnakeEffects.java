@@ -6,12 +6,13 @@ import com.michalgoly.snake.decorator.EyesDecorator;
 import com.michalgoly.snake.decorator.RainbowDecorator;
 import com.michalgoly.snake.decorator.SnakeRenderer;
 import com.michalgoly.snake.factory.Fruit;
+import com.michalgoly.snake.observer.GameListener;
 
 /**
  * Decides which snake effects (decorators) are active and for how long,
  * and gives GameField the matching decorated renderer.
  */
-public class SnakeEffects {
+public class SnakeEffects implements GameListener {
 
 	// 20s
 	private static final int EFFECT_MS = 20000;
@@ -88,4 +89,13 @@ public class SnakeEffects {
 		}
 		gameField.setSnakeRenderer(renderer);
 	}
+	@Override
+	public void onFruitEaten(Fruit fruit) {
+	fruitEaten(fruit);
+	}
+	@Override
+	public void onTick() {
+	tick();
 }
+}
+

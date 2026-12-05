@@ -16,6 +16,7 @@ import com.michalgoly.snake.state.GameState;
 import com.michalgoly.snake.state.GameOverState;
 import com.michalgoly.snake.state.ReadyState;
 // import com.michalgoly.snake.facade.GameFacade;
+import com.michalgoly.snake.observer.GameListener;
 
 /**
  * SnakeFrame initializes and lays out other GUI componnets within itself. It
@@ -24,7 +25,7 @@ import com.michalgoly.snake.state.ReadyState;
  * 
  * @author Michal Goly
  */
-public class SnakeFrame extends JFrame {
+public class SnakeFrame extends JFrame implements GameListener {
 	
 	private ScorePanel scorePanel;
 	private GameField gameField;
@@ -72,7 +73,6 @@ private GameConfig config = new ConcreteGameConfigBuilder()
 	// 	Runnable r = new Game(gameField, snake, this, config);
 	// 	thread = new Thread(r);
 	// }
-	//reemmm facade (before and after of initgame)
 	 private void initGame() {
         gameFacade = new GameFacade(
                 gameField,
@@ -192,6 +192,10 @@ private GameConfig config = new ConcreteGameConfigBuilder()
 					break;
 			}
 		}
+}
+@Override
+public void onGameOver() {
+    gameOver();
 }
 }
 

@@ -12,9 +12,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
-
 import javax.swing.JPanel;
-
 import com.michalgoly.snake.builder.GameConfig;
 import com.michalgoly.snake.decorator.BasicSnakeRenderer;
 import com.michalgoly.snake.decorator.SnakeRenderer;
@@ -23,13 +21,16 @@ import com.michalgoly.snake.factory.BananaCreator;
 import com.michalgoly.snake.factory.CherryCreator;
 import com.michalgoly.snake.factory.Fruit;
 import com.michalgoly.snake.factory.FruitCreator;
+import com.michalgoly.snake.observer.GameListener;
+
 /**
  * GameField represents a black, rectangular area where the snake can move. 
  * It is also responsible for drawing the snake and the fruits.
  * 
  * @author Michal Goly
  */
-public class GameField extends JPanel {
+
+public class GameField extends JPanel implements GameListener {
 
 	// A bonus fruit appears every 10 seconds and disappears after 5 seconds
 	public static final int BONUS_APPEARS_AFTER = 10000;
@@ -181,4 +182,13 @@ public class GameField extends JPanel {
 			g2.drawString(text, x, y);
 		}
 	}
+	@Override
+	public void onFruitEaten(Fruit fruit) {
+		fruitEaten(fruit);
+	}
+
+	@Override
+	public void onTick() {
+		repaint();
+}
 }

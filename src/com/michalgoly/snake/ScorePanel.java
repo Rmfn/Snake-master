@@ -6,15 +6,18 @@ import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.FontMetrics;
-
+import java.awt.EventQueue;
 import javax.swing.JPanel;
+
+import com.michalgoly.snake.factory.Fruit;
+import com.michalgoly.snake.observer.GameListener;
 
 /**
  * This panel is responsible for displaying the current score of thr user. 
  *  
  * @author Michal Goly
  */
-public class ScorePanel extends JPanel {
+public class ScorePanel extends JPanel implements GameListener {	
 	
 	public static final int PANEL_WIDTH = 400;
 	public static final int PANEL_HEIGHT = 50;
@@ -69,4 +72,11 @@ public class ScorePanel extends JPanel {
         g2.drawString(HINT_LABEL, x, 32);
 
 	}
+
+	@Override
+    public void onFruitEaten(Fruit fruit) {
+        if (fruit != null) {
+            EventQueue.invokeLater(() -> addPoints(fruit.getPoints()));
+        }
+    }
 }

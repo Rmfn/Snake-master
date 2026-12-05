@@ -20,7 +20,7 @@ public class Snake {
 	public static final int YSIZE = 20;
 	
 	private GameField gameField;
-	private ScorePanel scorePanel;
+	// private ScorePanel scorePanel;
 	private List<Ellipse2D.Double> snakeParts;
 	private Direction direction;
 
@@ -34,9 +34,9 @@ public class Snake {
 	 * @param gameField The field on which snake can move
 	 * @param scorePanel The panel for displaying user score
 	 */
-	public Snake(GameField gameField, ScorePanel scorePanel) {
+	public Snake(GameField gameField) {
 		this.gameField = gameField;
-		this.scorePanel = scorePanel;
+		// this.scorePanel = scorePanel;
 		initDefaults();
 	}
 	
@@ -127,7 +127,7 @@ public class Snake {
 		for (Fruit fruit : gameField.getFruits()) {
         if (head.getMinX() == fruit.getShape().getMinX()
                 && head.getMinY() == fruit.getShape().getMinY()) {
-            scorePanel.addPoints(fruit.getPoints());
+            // scorePanel.addPoints(fruit.getPoints());
             snakeParts.add(ass);
             return fruit;
         }

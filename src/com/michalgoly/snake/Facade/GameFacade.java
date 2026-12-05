@@ -7,6 +7,7 @@ import com.michalgoly.snake.ScorePanel;
 import com.michalgoly.snake.Snake;
 import com.michalgoly.snake.SnakeFrame;
 import com.michalgoly.snake.Direction;
+import com.michalgoly.snake.SnakeEffects;
 
 public class GameFacade {
 
@@ -14,6 +15,8 @@ public class GameFacade {
     private final ScorePanel scorePanel;
     private final SnakeFrame frame;
     private final GameConfig config;
+    // new
+    private SnakeEffects effects;
 
     private Snake snake;
     private Game game;
@@ -33,11 +36,23 @@ public class GameFacade {
         createGame();
     }
 
+    // private void createGame() {
+    //     snake = new Snake(gameField, scorePanel);
+    //     game = new Game(gameField, snake, frame, config);
+    //     thread = new Thread(game);
+    // }
     private void createGame() {
-        snake = new Snake(gameField, scorePanel);
-        game = new Game(gameField, snake, frame, config);
-        thread = new Thread(game);
-    }
+    snake = new Snake(gameField);
+    game = new Game(gameField, snake, frame, config);
+    effects = new SnakeEffects(gameField, config.getDelay());
+    thread = new Thread(game);
+
+    game.addGameListener(gameField);
+    game.addGameListener(scorePanel);
+    game.addGameListener(effects);
+    game.addGameListener(frame);
+
+}
 
    public void startGame() {
     if (thread != null && !thread.isAlive()) {
@@ -64,6 +79,7 @@ public class GameFacade {
         snake = null;
         game = null;
         thread = null;
+        effects = null;
 
         scorePanel.clear();
         gameField.initDefaults();
